@@ -41,15 +41,19 @@ static struct listnode* reverse(struct listnode* node) {
 static struct listnode* merge(struct listnode* node1, struct listnode* node2) {
     struct listnode head = {0};
     struct listnode* itr = &head;
-    while (&head) {
+    while (itr && itr->next) {
         itr->next = node1;
-        node1 = node1->next;
+        if(node1){
+            node1 = node1->next;
+        }
         itr = itr->next;
         itr->next = node2;
         itr = itr->next;
-        node2 = node2->next;
+        if(node2){
+            node2 = node2->next;
+        }
     }
-    if (node1) {
+    if (itr && node1) {
         itr->next = node1;
     } else {
         itr->next = node2;

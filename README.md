@@ -5,25 +5,34 @@
 Your answers should be execedingly short. It is most efficient to answer the questions while you work. 
 
 **Git**:
-1. Paste exactly the output of `git remote -v`
+1. Paste exactly the output of `git remote -v
+origin  git@github.com:slilygoosestudios/cltptestaa.git (fetch)
+origin  git@github.com:slilygoosestudios/cltptestaa.git (push)
 
 **Makefile**:
 1. What target compiles `orderlogs` with sufficient debug flags
+trike
 2. Which target verifies your output is identical to the given reference?
-
+stego
 **Linux CLI**:
 1. At least one testcase in the testcases file fails, paste a full, single  command that runs a failing testcase:
-
+make stego
 **GDB**:
 1. When running a failing testcase, give a line where the program segfault at in its given state. Paste the line.
+itr->next = node2;
 2. What is the call stack when the program segfaults in its given state? Paste the call stack output by GDB.
+#0  0x00005555555557db in merge ()
+#1  0x00005555555556ce in reorder_list ()
+#2  0x00005555555552d8 in main ()
 3. After fixing this first issue, the program may segfault in a different place. If this is the case, paste that line and the corresponding callstack as well.
-
+I fixed all the segfaults in one go, so no more problems :)
 **C**:
 1. Give a logic error that caused the program to segfault. Note, "dereferencing null" is not sufficient.
+Checked if &head was null, but &head never updated based on itr.  Also, itr and itr->next must both be nonnull for while loop to work as intended and neither were checked
 2. Directly following this bug, how did you resolve the error?
+I verifed itr and itr->next were nonnull
 3. After fixing this first issue, the program may have another logic error that causes a segfault. If this is the case, explain the error and how you resolved it as well.
-
+more sigzev stuff
 ## [IMPORTANT] After you SSH into a lab machine: Note that
 - **ALL git commands must be in the command line.**
 - **ALL gdb debugging must be in the command line.**
